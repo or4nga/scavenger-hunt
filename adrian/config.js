@@ -1,5 +1,5 @@
 // =====================================================================
-//  SCAVENGER HUNT SETTINGS — edit these, commit, and push.
+//  SCAVENGER HUNT SETTINGS FOR ADRIAN — edit these, commit, and push.
 // =====================================================================
 window.HUNT_CONFIG = {
   // The secret code the kids must type to open the safe.
@@ -14,7 +14,7 @@ window.HUNT_CONFIG = {
   clueTitle: "Your next clue:",
 
   // Title shown above the safe.
-  pageTitle: "The Secret Safe",
+  pageTitle: "Adrian's Secret Safe",
 
   // Message under the title, before the code is entered.
   prompt: "Enter the secret code to unlock the safe!",

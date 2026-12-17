@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Secret Safe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/safe.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <h1 id="title">The Secret Safe</h1>
+
+  <div class="safe-wrap">
+    <div class="safe" id="safe">
+      <div class="interior">
+        <div class="glow" id="glow"></div>
+        <div class="folded-paper" id="folded"></div>
+      </div>
+      <div class="door" id="door">
+        <div class="hinge top"></div><div class="hinge bottom"></div>
+        <div class="lock-light" id="light"></div>
+        <div class="dial-marker"></div>
+        <div class="dial" id="dial"></div>
+        <div class="handle" id="handle"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry" id="entry">
+    <p id="prompt">Enter the secret code to unlock the safe!</p>
+    <form id="form" autocomplete="off">
+      <input id="code" type="text" aria-label="Secret code" placeholder="CODE"
+             autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
+      <button type="submit">Unlock</button>
+    </form>
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="note-layer" id="noteLayer" aria-hidden="true">
+    <div class="note" role="dialog" aria-label="Your clue">
+      <div class="tape"></div>
+      <p class="note-title" id="noteTitle"></p>
+      <p class="note-clue" id="noteClue"></p>
+    </div>
+  </div>
+
+<script src="config.js"></script>
+<script src="../shared/safe.js"></script>
+</body>
+</html>
