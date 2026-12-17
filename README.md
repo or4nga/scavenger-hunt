@@ -12,9 +12,22 @@ Kids type a secret code; if it's right, a safe spins open and reveals a paper wi
 Edit the kid's **`config.js`**:
 
 ```js
-secretCode: "CHANGE-ME",          // what the kid types (case, spaces, punctuation ignored)
-clue: "Look under the ________",  // what the paper says (\n = new line)
+secretCode: "CHANGE-ME",   // what the kid types (case, spaces, punctuation ignored)
+treasure: null,            // where the X goes on the map (see below)
+clue: "",                  // optional text under the map (\n = new line)
 ```
+
+### Treasure map and the X
+
+The safe reveals a treasure map (`shared/map.svg`, the same map for both kids).
+To place each kid's red X:
+
+1. Open the kid's page with `?place` on the end, e.g.
+   https://or4nga.github.io/scavenger-hunt/adrian/?place (it skips the code).
+2. Click where the X should go. Copy the line it shows, e.g. `treasure: { x: 26.5, y: 74.3 },`
+3. Paste it over `treasure: null,` in that kid's `config.js`.
+
+Set `showMap: false` to go back to a plain text clue on paper.
 
 Commit and push to `main`; GitHub Pages redeploys automatically (usually within a minute or two).
 You can also edit the file directly on github.com with the pencil icon.
@@ -25,6 +38,7 @@ You can also edit the file directly on github.com with the pencil icon.
 ## Layout
 
 - `shared/safe.css`, `shared/safe.js` — the look and animation, used by every page.
+- `shared/map.svg` — the treasure map (traced from a hand drawing). Replace it to change the map.
 - `<name>/index.html` + `<name>/config.js` — one page per kid. To add another kid,
   copy a folder and change its `config.js`.
 

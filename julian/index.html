@@ -44,7 +44,16 @@
     <div class="note" role="dialog" aria-label="Your clue">
       <div class="tape"></div>
       <p class="note-title" id="noteTitle"></p>
+      <div class="map-wrap" id="mapWrap" hidden>
+        <img src="../shared/map.svg" alt="Treasure map" draggable="false">
+        <div class="map-grid" id="mapGrid" hidden></div>
+        <svg class="treasure-x" id="treasureX" viewBox="0 0 100 100" hidden aria-label="X marks the spot">
+          <path pathLength="100" d="M18 16 Q50 52 84 86"/>
+          <path pathLength="100" d="M83 14 Q48 50 16 84"/>
+        </svg>
+      </div>
       <p class="note-clue" id="noteClue"></p>
+      <p class="place-readout" id="placeReadout" hidden></p>
     </div>
   </div>
 

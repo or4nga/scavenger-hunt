@@ -1,8 +1,10 @@
 (function () {
   var cfg = Object.assign({
     secretCode: "CHANGE-ME",
-    clue: "Look under the ________",
-    clueTitle: "Your next clue:",
+    clue: "",
+    clueTitle: "Follow the map to find the treasure!",
+    showMap: true,
+    treasure: null,
     pageTitle: "The Secret Safe",
     prompt: "Enter the secret code to unlock the safe!"
   }, window.HUNT_CONFIG || {});
@@ -17,6 +19,20 @@
   $("noteTitle").style.display = cfg.clueTitle ? "" : "none";
   $("noteClue").textContent = cfg.clue;
 
+  // ----- treasure map -----
+  var placing = /[?&]place\b/.test(location.search);
+  var xMark = $("treasureX");
+  function putX(x, y) {
+    xMark.style.left = x + "%";
+    xMark.style.top = y + "%";
+    xMark.removeAttribute("hidden");
+  }
+  if (cfg.showMap || placing) {
+    document.querySelector(".note").classList.add("map-mode");
+    $("mapWrap").hidden = false;
+    if (cfg.treasure && typeof cfg.treasure.x === "number") putX(cfg.treasure.x, cfg.treasure.y);
+  }
+
   // background stars
   var stars = document.querySelector(".stars");
   for (var i = 0; i < 40; i++) {
@@ -25,6 +41,29 @@
     s.style.top = Math.random() * 100 + "%";
     s.style.animationDelay = (Math.random() * 3) + "s";
     stars.appendChild(s);
+  }
+
+  // Setup mode: open the page with ?place at the end of the URL, then click
+  // the map to get the numbers to paste into config.js.
+  if (placing) {
+    document.body.classList.add("placing");
+    $("entry").classList.add("hidden");
+    $("mapGrid").hidden = false;
+    var readout = $("placeReadout");
+    readout.hidden = false;
+    readout.textContent = "Setup mode: click the map where the X should go.";
+    $("mapWrap").addEventListener("click", function (e) {
+      var r = this.getBoundingClientRect();
+      var x = Math.round((e.clientX - r.left) / r.width * 1000) / 10;
+      var y = Math.round((e.clientY - r.top) / r.height * 1000) / 10;
+      putX(x, y);
+      readout.textContent = "treasure: { x: " + x + ", y: " + y + " },";
+    });
+    var layer = $("noteLayer");
+    layer.setAttribute("aria-hidden", "false");
+    layer.classList.add("show");
+    document.body.classList.add("revealed");
+    return;
   }
 
   var input = $("code");
@@ -74,6 +113,7 @@
     var layer = $("noteLayer");
     layer.setAttribute("aria-hidden", "false");
     layer.classList.add("show");
+    document.body.classList.add("revealed");
     confetti();
   }
 

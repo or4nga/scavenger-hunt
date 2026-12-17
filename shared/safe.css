@@ -206,7 +206,64 @@
   .confetti { position: fixed; top: -20px; width: 10px; height: 14px; z-index: 4; pointer-events: none; animation: fall linear forwards; }
   @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 
+  /* ---------- TREASURE MAP MODE ---------- */
+  .note.map-mode {
+    width: min(94vw, 680px);
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .note.map-mode .tape { display: none; }
+  h1 { transition: opacity .6s; }
+  body.revealed h1 { opacity: 0; }
+  .note.map-mode .note-title {
+    color: var(--gold); font-size: clamp(1.5rem, 5vw, 2rem); margin: 0 0 12px;
+    text-shadow: 0 2px 6px rgba(0,0,0,.7);
+  }
+  .note.map-mode .note-clue {
+    color: #fff; font-size: clamp(1.4rem, 5vw, 2rem); margin-top: 14px;
+    text-shadow: 0 2px 6px rgba(0,0,0,.7);
+  }
+  .note.map-mode .note-clue:empty { display: none; }
+  .map-wrap { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
+  .map-wrap img {
+    display: block; width: auto; height: auto; max-width: 100%; max-height: 72vh; user-select: none;
+    filter: drop-shadow(0 14px 28px rgba(0,0,0,.6));
+  }
+  .treasure-x {
+    position: absolute; width: 9%; aspect-ratio: 1;
+    transform: translate(-50%, -50%) rotate(-6deg);
+    overflow: visible; pointer-events: none;
+  }
+  .treasure-x[hidden], .map-grid[hidden], .place-readout[hidden] { display: none; }
+  .treasure-x path {
+    fill: none; stroke: #c1121f; stroke-width: 15; stroke-linecap: round;
+    stroke-dasharray: 100; stroke-dashoffset: 100;
+    filter: drop-shadow(0 1px 1px rgba(60,0,0,.5));
+  }
+  .note-layer.show .treasure-x path { animation: drawX .35s ease-out forwards; }
+  .note-layer.show .treasure-x path:nth-child(1) { animation-delay: 1.3s; }
+  .note-layer.show .treasure-x path:nth-child(2) { animation-delay: 1.7s; }
+  @keyframes drawX { to { stroke-dashoffset: 0; } }
+
+  /* ?place setup mode */
+  .map-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(0,90,200,.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,90,200,.35) 1px, transparent 1px);
+    background-size: 10% 10%;
+  }
+  .placing .map-wrap { cursor: crosshair; }
+  .placing .note-layer.show .treasure-x path { animation: none; stroke-dashoffset: 0; }
+  .place-readout {
+    margin: 14px 0 0; padding: 10px 14px; border-radius: 10px;
+    background: #0e1830; color: #fff; font: 600 1rem/1.4 ui-monospace, Menlo, monospace;
+    user-select: all;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .note-layer.show .treasure-x path { animation-duration: .01s; animation-delay: 0s; }
     .door, .dial, .handle { transition-duration: .01s; }
     .note-layer.show .note { animation-duration: .01s; }
   }

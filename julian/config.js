@@ -2,16 +2,26 @@
 //  SCAVENGER HUNT SETTINGS FOR JULIAN — edit these, commit, and push.
 // =====================================================================
 window.HUNT_CONFIG = {
-  // The secret code the kids must type to open the safe.
+  // The secret code that opens the safe.
   // Not case-sensitive; spaces and punctuation are ignored ("Tiger-7" == "tiger 7").
   secretCode: "CHANGE-ME",
 
-  // The clue written on the paper inside the safe.
-  // Use \n for a line break.
-  clue: "Look under the ________",
+  // Show the treasure map inside the safe (true), or only the clue text (false).
+  showMap: true,
 
-  // Optional little heading above the clue on the paper ("" to hide it).
-  clueTitle: "Your next clue:",
+  // Where the red X goes on the map, as % from the left and % from the top.
+  // null = no X yet. Easiest way to pick the spot: open this page with ?place
+  // on the end (e.g. https://or4nga.github.io/scavenger-hunt/julian/?place),
+  // click the map, and copy the line it shows. Example:
+  // treasure: { x: 42.5, y: 61 },
+  treasure: null,
+
+  // Heading above the map / clue.
+  clueTitle: "Follow the map to find the treasure!",
+
+  // Optional extra text under the map ("" for none). Use \n for a line break.
+  // If showMap is false, this is the clue on the paper, e.g. "Look under the ________".
+  clue: "",
 
   // Title shown above the safe.
   pageTitle: "Julian's Secret Safe",
