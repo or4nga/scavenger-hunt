@@ -4,7 +4,7 @@
 window.HUNT_CONFIG = {
   // The secret code that opens the safe.
   // Not case-sensitive; spaces and punctuation are ignored ("Tiger-7" == "tiger 7").
-  secretCode: "CHANGE-ME",
+  secretCode: "2326",
 
   // Show the treasure map inside the safe (true), or only the clue text (false).
   showMap: true,
