@@ -14,7 +14,7 @@ window.HUNT_CONFIG = {
   // on the end (e.g. https://or4nga.github.io/scavenger-hunt/adrian/?place),
   // click the map, and copy the line it shows. Example:
   // treasure: { x: 42.5, y: 61 },
-  treasure: null,
+  treasure: { x: 17.7, y: 19.9 },
 
   // Heading above the map / clue.
   clueTitle: "Follow the map to find the treasure!",
